@@ -3,6 +3,7 @@ from .linear import LinearMixer
 from .ml25 import ML25Mixer
 from .ml26 import ML26Mixer
 from .mlx26 import MLX26Mixer
+from .moe26 import MoE26Mixer
 
 __all__ = [
     "IFMixer",
@@ -11,5 +12,6 @@ __all__ = [
     "ML25Mixer",
     "ML26Mixer",
     "MLX26Mixer",
+    "MoE26Mixer",
     "MixerResult",
 ]

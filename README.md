@@ -3,8 +3,8 @@
 `pyscf-ifdft` is a [PySCF](https://pyscf.org) extension for evaluating
 integral-feature density functionals on PySCF densities. Integral-feature DFT
 is a new generalization of Kohn–Sham theory. The extension provides the ability
-to run ML25@MN15 and ML26@MN15 calculations through `IFPostRKS` and
-`IFPostUKS`.
+to run ML25@MN15, ML26@MN15, MLX26@MN15, and MoE26@MN15 calculations
+through `IFPostRKS` and `IFPostUKS`.
 
 ## Installation
 
@@ -37,6 +37,10 @@ print(result.e_tot)
 `IFPostRKS` provides the corresponding restricted-density interface.
 `kernel()` returns an `IFDFTEnergyResult` containing the total energy,
 integral features, and energy components.
+
+For MoE26@MN15, use `xc="MoE26"` in the post-SCF call. The six experts
+and their router use all 79 ML26 features per electron. HF exchange is
+the last feature, so the separate `e_hf_exchange` term is zero.
 
 See the [`examples`](examples) directory for density generation with
 `density_xc`, checkpoint input, HDF5 feature export, ML26, and X2C calculations.

@@ -7,6 +7,7 @@ from .functionals.mlx26 import MLX26_FEATURE_KEYS
 from .mixers.ml25 import ML25Mixer
 from .mixers.ml26 import ML26Mixer
 from .mixers.mlx26 import MLX26Mixer
+from .mixers.moe26 import MoE26Mixer
 from .models import IFModel, IFModelSpec, build_feature_map
 
 _SPECS: dict[str, IFModelSpec] = {}
@@ -105,4 +106,15 @@ register_functional(
         supports_response=False,
     ),
     aliases=("MGGA_XC_MLX26",),
+)
+
+register_functional(
+    IFModelSpec(
+        name="MoE26",
+        feature_set="ml26",
+        mixer=MoE26Mixer.from_npz(),
+        feature_keys=MLX26_FEATURE_KEYS + ("e_hf_exchange",),
+        hf_coeff=0.0,
+    ),
+    aliases=("MGGA_XC_MOE26",),
 )
